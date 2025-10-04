@@ -83,23 +83,20 @@
     // phone quantity increment button event handler
     const phoneIncrementBtn = document.getElementById('phoneIncrement');
     phoneIncrementBtn.addEventListener('click', function () {
-       const quantity = document.getElementById('phoneQuantity').value;
-       const quantityNumber = parseInt(quantity);
-       const newQuantity = quantityNumber + 1;
+       const quantity = getQuantity('phoneQuantity');
+       const newQuantity = quantity + 1;
 
        document.getElementById('phoneQuantity').value  = newQuantity;
-       console.log(newQuantity);
     });
 
     // phone quantity deincrement button event handler
     const phoneDecrementBtn = document.getElementById('phoneDeincrement');
     phoneDecrementBtn.addEventListener('click', function (){
-        const quantity = document.getElementById('phoneQuantity').value;
-        const quantityNumber = parseInt(quantity);
-        if(quantityNumber <= 1){
+        const quantity = getQuantity('phoneQuantity');
+        if(quantity <= 1){
             return false;
         }
-        const newQuantity = quantityNumber - 1;
+        const newQuantity = quantity - 1;
         document.getElementById('phoneQuantity').value = newQuantity;
     });
 
@@ -107,25 +104,30 @@
     // case increment button event handler
     const caseIncrementBtn = document.getElementById('caseIncrement');
     caseIncrementBtn.addEventListener('click', function (){
-        const quantity = document.getElementById('caseQuantity').value;
-        const quantityNumber = parseInt(quantity);
-
-        const newQuantity = quantityNumber + 1;
+        const quantity = getQuantity('caseQuantity');
+        const newQuantity = quantity + 1;
         document.getElementById('caseQuantity').value = newQuantity;
     })
 
     // case deincrement button event handler
     const caseDeincrementBtn = document.getElementById('caseDeincrement');
     caseDeincrementBtn.addEventListener('click', function (){
-        const quantity = document.getElementById('caseQuantity').value;
-        const quantityNumber = parseInt(quantity);
-        if(quantityNumber <= 1){
+        const quantity = getQuantity('caseQuantity');
+        if(quantity <= 1){
             return false;
         }
-        const newQuantity = quantityNumber - 1;
+        const newQuantity = quantity - 1;
         document.getElementById('caseQuantity').value = newQuantity;
     })
 
+
+    // reuseable function
+
+    function getQuantity(id){
+        const quantity = document.getElementById(id).value;
+        const quantityNumber = parseInt(quantity);
+        return quantityNumber;
+    }
 </script>
 </body>
 
