@@ -86,10 +86,7 @@
        const quantity = getQuantity('phoneQuantity');
        const newQuantity = quantity + 1;
 
-       const phonePrice = document.getElementById('phonePrice').innerText;
-       const phonePriceNumber = parseInt(phonePrice);
-       const unitPrice = phonePriceNumber / quantity;
-       const totalPrice = unitPrice * newQuantity;
+       const totalPrice = getTotalPrice('phonePrice', quantity, newQuantity)
 
        document.getElementById('phonePrice').innerText = totalPrice;
        document.getElementById('phoneQuantity').value  = newQuantity;
@@ -104,10 +101,7 @@
         }
         const newQuantity = quantity - 1;
 
-        const phonePrice = document.getElementById('phonePrice').innerText;
-        const phonePriceNumber = parseInt(phonePrice);
-        const unitPrice = phonePriceNumber / quantity;
-        const totalPrice = unitPrice * newQuantity;
+        const totalPrice = getTotalPrice('phonePrice', quantity, newQuantity);
 
         document.getElementById('phonePrice').innerText = totalPrice;
         document.getElementById('phoneQuantity').value = newQuantity;
@@ -120,10 +114,7 @@
         const quantity = getQuantity('caseQuantity');
         const newQuantity = quantity + 1;
 
-        const casePrice = document.getElementById('casePrice').innerText;
-        const casePriceNumber = parseInt(casePrice);
-        const unitPrice = casePriceNumber / quantity;
-        const totalPrice = unitPrice * newQuantity;
+        const totalPrice = getTotalPrice('casePrice', quantity, newQuantity);
 
         document.getElementById('casePrice').innerText = totalPrice;
         document.getElementById('caseQuantity').value = newQuantity;
@@ -138,10 +129,7 @@
         }
         const newQuantity = quantity - 1;
 
-        const casePrice = document.getElementById('casePrice').innerText;
-        const casePriceNumber = parseInt(casePrice);
-        const unitPrice = casePriceNumber / quantity;
-        const totalPrice = unitPrice * newQuantity;
+        const totalPrice = getTotalPrice('casePrice', quantity, newQuantity)
 
         document.getElementById('casePrice').innerText = totalPrice;
         document.getElementById('caseQuantity').value = newQuantity;
@@ -155,6 +143,15 @@
         const quantityNumber = parseInt(quantity);
         return quantityNumber;
     }
+
+    function  getTotalPrice(id, quantity, newQuantity){
+        const price = document.getElementById(id).innerText;
+        const priceNumber = parseInt(price);
+        const unitPrice = priceNumber / quantity;
+        const totalPrice = unitPrice * newQuantity;
+        return totalPrice;
+    }
+
 </script>
 </body>
 
