@@ -88,8 +88,7 @@
 
        const totalPrice = getTotalPrice('phonePrice', quantity, newQuantity)
 
-       document.getElementById('phonePrice').innerText = totalPrice;
-       document.getElementById('phoneQuantity').value  = newQuantity;
+       updateSpanText('phonePrice', 'phoneQuantity',totalPrice, newQuantity);
     });
 
     // phone quantity deincrement button event handler
@@ -103,8 +102,7 @@
 
         const totalPrice = getTotalPrice('phonePrice', quantity, newQuantity);
 
-        document.getElementById('phonePrice').innerText = totalPrice;
-        document.getElementById('phoneQuantity').value = newQuantity;
+        updateSpanText('phonePrice', 'phoneQuantity',totalPrice, newQuantity);
     });
 
 
@@ -116,8 +114,7 @@
 
         const totalPrice = getTotalPrice('casePrice', quantity, newQuantity);
 
-        document.getElementById('casePrice').innerText = totalPrice;
-        document.getElementById('caseQuantity').value = newQuantity;
+        updateSpanText('casePrice', 'caseQuantity',totalPrice, newQuantity);
     })
 
     // case deincrement button event handler
@@ -131,8 +128,7 @@
 
         const totalPrice = getTotalPrice('casePrice', quantity, newQuantity)
 
-        document.getElementById('casePrice').innerText = totalPrice;
-        document.getElementById('caseQuantity').value = newQuantity;
+        updateSpanText('casePrice', 'caseQuantity',totalPrice, newQuantity);
     })
 
 
@@ -152,6 +148,14 @@
         return totalPrice;
     }
 
+    function updateSpanText(priceId, quantityId, totalPrice, newQuantity){
+        const price = document.getElementById(priceId);
+        const quantity = document.getElementById(quantityId);
+        price.innerText = totalPrice;
+        quantity.value = newQuantity;
+
+
+    }
 </script>
 </body>
 
