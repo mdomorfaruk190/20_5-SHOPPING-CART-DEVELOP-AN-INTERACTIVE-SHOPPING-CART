@@ -88,16 +88,10 @@
 
        const totalPrice = getTotalPrice('phonePrice', quantity, newQuantity)
 
+        // update status box total price
+        updatePriceStatusBox(totalPrice, newQuantity)
+
        updateSpanText('phonePrice', 'phoneQuantity',totalPrice, newQuantity);
-
-        const statusTotalpriceElements = document.getElementsByClassName('statusTotalprice');
-        for (let i = 0; i < statusTotalpriceElements.length; i++){
-            const element = statusTotalpriceElements[i];
-            const currentPrice = parseFloat(element.innerText);
-
-            element.innerText = currentPrice + (totalPrice / newQuantity);
-        }
-
     });
 
     // phone quantity deincrement button event handler
@@ -111,16 +105,10 @@
 
         const totalPrice = getTotalPrice('phonePrice', quantity, newQuantity);
 
+        // update status box total price
+        updatePriceStatusBox(-1 * totalPrice, newQuantity);
+
         updateSpanText('phonePrice', 'phoneQuantity',totalPrice, newQuantity);
-
-        const statusTotalpriceElements = document.getElementsByClassName('statusTotalprice');
-        for (let i = 0; i < statusTotalpriceElements.length; i++){
-            const element = statusTotalpriceElements[i];
-            const currentPrice = parseFloat(element.innerText);
-
-            element.innerText = currentPrice + -1 * (totalPrice / newQuantity);
-        }
-
     });
 
 
@@ -132,15 +120,10 @@
 
         const totalPrice = getTotalPrice('casePrice', quantity, newQuantity);
 
+        // update status box total price
+        updatePriceStatusBox(totalPrice, newQuantity);
+
         updateSpanText('casePrice', 'caseQuantity',totalPrice, newQuantity);
-
-        const statusTotalpriceElements = document.getElementsByClassName('statusTotalprice');
-        for (let i = 0; i < statusTotalpriceElements.length; i++){
-            const element = statusTotalpriceElements[i];
-            const currentPrice = parseFloat(element.innerText);
-
-            element.innerText = currentPrice + (totalPrice / newQuantity);
-        }
     })
 
     // case deincrement button event handler
@@ -154,15 +137,9 @@
 
         const totalPrice = getTotalPrice('casePrice', quantity, newQuantity)
 
+        // update status box total price
+        updatePriceStatusBox(-1 * totalPrice, newQuantity);
         updateSpanText('casePrice', 'caseQuantity',totalPrice, newQuantity);
-
-        const statusTotalpriceElements = document.getElementsByClassName('statusTotalprice');
-        for (let i = 0; i < statusTotalpriceElements.length; i++){
-            const element = statusTotalpriceElements[i];
-            const currentPrice = parseFloat(element.innerText);
-
-            element.innerText = currentPrice + -1 * (totalPrice / newQuantity);
-        }
     })
 
 
@@ -187,6 +164,18 @@
         const quantity = document.getElementById(quantityId);
         price.innerText = totalPrice;
         quantity.value = newQuantity;
+    }
+
+    function updatePriceStatusBox(totalPrice, newQuantity) {
+        const statusPriceElements = document.getElementsByClassName('statusTotalprice');
+        for (let i = 0; i < statusPriceElements.length; i++){
+            const element = statusPriceElements[i];
+            const currentTotal = parseInt(element.innerText);
+            const newTotal = currentTotal + (totalPrice / newQuantity);
+
+            // update in span
+            element.innerText = newTotal;
+        }
     }
 
 
